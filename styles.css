@@ -1,0 +1,591 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eef2f6;
+  color: #243447;
+  font: 14px/1.8 "Microsoft YaHei", "SimSun", Arial, sans-serif;
+}
+
+a {
+  color: #0a5ea8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+li {
+  margin-top: 0;
+}
+
+.site-shell {
+  min-width: 1200px;
+}
+
+.topbar {
+  background: #17355d;
+  color: #dce7f3;
+  font-size: 12px;
+}
+
+.topbar-inner,
+.site-header,
+.hero,
+.page-hero,
+.section,
+.site-footer {
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.topbar-inner {
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.topbar-inner span {
+  float: left;
+  margin-right: 24px;
+}
+
+.site-header {
+  overflow: hidden;
+  padding: 18px 0;
+  background: #ffffff;
+}
+
+.brand {
+  float: left;
+  color: #243447;
+}
+
+.brand-mark {
+  float: left;
+  width: 58px;
+  height: 58px;
+  line-height: 58px;
+  margin-right: 14px;
+  background: #b31f2a;
+  color: #ffffff;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.brand-text {
+  float: left;
+}
+
+.brand strong {
+  display: block;
+  font-size: 28px;
+  color: #133457;
+}
+
+.brand small {
+  display: block;
+  color: #6f7d8b;
+}
+
+.site-nav {
+  float: right;
+  margin-top: 10px;
+}
+
+.site-nav a {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 8px 16px;
+  color: #243447;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background: #edf4fb;
+}
+
+.nav-cta {
+  background: #b31f2a;
+  color: #ffffff !important;
+}
+
+.hero,
+.page-hero,
+.panel,
+.auth-card,
+.service-card,
+.competition-card,
+.hero-panel-card {
+  background: #ffffff;
+  border: 1px solid #d7e0ea;
+}
+
+.hero,
+.page-hero {
+  overflow: hidden;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 36px;
+}
+
+.hero-home {
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M0 100h200M100 0v200' stroke='%23eef2f6' stroke-width='1'/%3E%3C/svg%3E") repeat;
+}
+
+.banner-carousel {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  padding: 0;
+  border: 0;
+}
+
+.carousel-slides {
+  position: relative;
+  min-height: 420px;
+}
+
+.carousel-slide {
+  display: none;
+}
+
+.carousel-slide.is-active {
+  display: block;
+}
+
+.carousel-visual {
+  position: relative;
+  min-height: 420px;
+  padding: 36px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.carousel-visual:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: #0f2742;
+  opacity: 0.38;
+}
+
+.carousel-overlay {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-top: 260px;
+  padding: 0;
+  background: transparent;
+}
+
+.carousel-controls {
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  margin: 0 24px;
+  padding-top: 0;
+  border-top: 0;
+  z-index: 3;
+}
+
+.carousel-arrow {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: #17355d;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.carousel-prev {
+  float: left;
+}
+
+.carousel-next {
+  float: right;
+}
+
+.carousel-dots {
+  display: block;
+  margin: 0 50px;
+  text-align: center;
+}
+
+.carousel-dot {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #17355d;
+  text-align: center;
+}
+
+.carousel-dot.is-active {
+  background: #b31f2a;
+  color: #ffffff;
+}
+
+.hero-copy {
+  float: left;
+  width: 720px;
+}
+
+.hero-copy-full {
+  float: none;
+  width: auto;
+}
+
+.dashboard-copy {
+  width: 760px;
+}
+
+.hero-panel {
+  float: right;
+  width: 340px;
+}
+
+.hero-panel-card {
+  padding: 24px;
+  background: #f8fbff;
+}
+
+.eyebrow {
+  color: #b31f2a;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin-bottom: 18px;
+  font-size: 38px;
+  line-height: 1.45;
+  color: #17355d;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 28px;
+  color: #17355d;
+}
+
+h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #17355d;
+}
+
+.hero-text,
+.page-hero p,
+.competition-card p,
+.service-card p,
+.honor-card p,
+.panel p,
+.tips-box p,
+.hero-panel-card p {
+  color: #58697a;
+}
+
+.hero-actions,
+.hero-tags,
+.competition-actions,
+.tag-row,
+.competition-meta {
+  overflow: hidden;
+}
+
+.button,
+.badge,
+.tag,
+.status-pill {
+  display: inline-block;
+  margin: 0 10px 10px 0;
+  padding: 8px 16px;
+}
+
+.button {
+  background: #0a5ea8;
+  color: #ffffff;
+}
+
+.button-secondary {
+  background: #17355d;
+}
+
+.button-light {
+  background: #edf4fb;
+  color: #17355d;
+}
+
+.badge,
+.tag {
+  background: #edf4fb;
+  color: #0a5ea8;
+}
+
+.status-pill {
+  background: #fff2d8;
+  color: #8d5b00;
+  padding: 4px 12px;
+}
+
+.summary-list,
+.news-list,
+.menu-list,
+.detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-list li {
+  overflow: hidden;
+  padding: 10px 0;
+  border-bottom: 1px solid #dde5ed;
+}
+
+.summary-list li:last-child {
+  border-bottom: 0;
+}
+
+.summary-list strong {
+  float: left;
+  width: 80px;
+  color: #b31f2a;
+  font-size: 30px;
+}
+
+.summary-list span {
+  display: block;
+  padding-top: 10px;
+  color: #58697a;
+}
+
+.section {
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.section-heading .text-link {
+  float: right;
+  margin-top: 14px;
+}
+
+.service-grid,
+.card-grid {
+  overflow: hidden;
+}
+
+.service-grid .service-card {
+  float: left;
+  width: 23%;
+  margin-right: 2.66%;
+  padding: 22px;
+}
+
+.service-grid .service-card:last-child {
+  margin-right: 0;
+}
+
+.competition-card {
+  float: left;
+  width: 31.33%;
+  margin-right: 3%;
+  padding: 22px;
+}
+
+.competition-card:last-child {
+  margin-right: 0;
+}
+
+.service-card {
+  min-height: 190px;
+}
+
+.competition-card {
+  min-height: 250px;
+}
+
+.two-column {
+  overflow: hidden;
+}
+
+.main-column {
+  float: left;
+  width: 68%;
+}
+
+.side-column {
+  float: right;
+  width: 29.5%;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.auth-card {
+  padding: 24px;
+}
+
+.news-list li,
+.menu-list li,
+.detail-list li {
+  border-bottom: 1px solid #e0e6ed;
+  padding: 12px 0;
+}
+
+.news-list li:last-child,
+.menu-list li:last-child,
+.detail-list li:last-child {
+  border-bottom: 0;
+}
+
+.news-date {
+  display: inline-block;
+  width: 60px;
+  color: #b31f2a;
+  font-weight: bold;
+}
+
+.timeline-board {
+  border-left: 3px solid #d7e0ea;
+  margin-left: 12px;
+  padding-left: 18px;
+}
+
+.timeline-item {
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.timeline-date {
+  float: left;
+  width: 62px;
+  margin-right: 12px;
+  color: #b31f2a;
+  font-weight: bold;
+}
+
+.timeline-item div {
+  overflow: hidden;
+}
+
+.tips-box {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f7fafc;
+  border: 1px solid #d9e2ea;
+}
+
+.layout-list .competition-card {
+  float: none;
+  width: 100%;
+  margin-right: 0;
+  margin-bottom: 16px;
+  min-height: 0;
+}
+
+.list-toolbar {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+}
+
+.page-intro {
+  background: #ffffff;
+}
+
+.detail-hero {
+  background: #ffffff;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #dbe3eb;
+  padding: 12px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f3f7fb;
+  color: #17355d;
+}
+
+.info-table {
+  border-top: 1px solid #dbe3eb;
+}
+
+.info-row {
+  overflow: hidden;
+  padding: 12px 0;
+  border-bottom: 1px solid #dbe3eb;
+}
+
+.info-row span {
+  float: left;
+  width: 96px;
+  color: #6f7d8b;
+}
+
+.info-row strong {
+  display: block;
+  overflow: hidden;
+  color: #17355d;
+}
+
+.simple-list li a {
+  display: block;
+}
+
+.compact-grid .competition-card {
+  min-height: 180px;
+}
+
+.status-good {
+  color: #1b8d40;
+  font-weight: bold;
+}
+
+.status-warn {
+  color: #c26a00;
+  font-weight: bold;
+}
+
+.footer-inner {
+  padding: 24px 0 40px;
+  color: #66788b;
+}
+
+.footer-inner p {
+  margin-bottom: 6px;
+}

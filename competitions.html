@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竞赛列表 - 学科竞赛管理平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span>竞赛项目统一展示页</span>
+        <span>支持后台按栏目、级别、状态维护</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CMP</span>
+        <span class="brand-text">
+          <strong>学科竞赛管理平台</strong>
+          <small>Competition Management Portal</small>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="competitions.html" aria-current="page">竞赛列表</a>
+        <a class="nav-cta" href="#">统一认证登录</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero page-intro">
+        <p class="eyebrow">竞赛项目库</p>
+        <h1>按级别、学院和状态管理全部竞赛项目</h1>
+        <p>这一页建议由博达后台列表模型输出。左侧可以挂栏目筛选，右侧直接渲染竞赛卡片或列表。</p>
+      </section>
+
+      <section class="section two-column layout-list">
+        <aside class="side-column sidebar panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">筛选维度</p>
+              <h2>项目分类</h2>
+            </div>
+          </div>
+          <ul class="menu-list">
+            <li><a href="#">全部竞赛</a></li>
+            <li><a href="#">国家级竞赛</a></li>
+            <li><a href="#">省级竞赛</a></li>
+            <li><a href="#">校级竞赛</a></li>
+            <li><a href="#">报名中</a></li>
+            <li><a href="#">待审核</a></li>
+            <li><a href="#">已结束</a></li>
+          </ul>
+          <div class="tips-box">
+            <strong>后台接入建议</strong>
+            <p>这里适合挂接博达栏目树、标签或二级分类，前端不需要自己做复杂筛选逻辑。</p>
+          </div>
+        </aside>
+
+        <div class="main-column">
+          <div class="list-toolbar panel">
+            <span class="badge">共 28 项竞赛</span>
+            <span class="badge">当前报名中 12 项</span>
+            <span class="badge">待教师审核 6 项</span>
+          </div>
+
+          <div class="competition-list">
+            <article class="competition-card">
+              <span class="status-pill">报名中</span>
+              <div class="tag-row">
+                <span class="tag">国家级</span>
+                <span class="tag">理学院</span>
+              </div>
+              <h3>全国大学生数学建模竞赛</h3>
+              <p>适合展示校内报名通知、培训安排、报名条件、结果公示和材料下载。</p>
+              <div class="competition-meta">
+                <span>对象：全校本科生</span>
+                <span>时间：2026-03-24 至 2026-04-12</span>
+              </div>
+              <div class="competition-actions">
+                <a class="text-link" href="competition-detail.html">查看详情</a>
+                <a class="text-link" href="#">统一认证后报名</a>
+              </div>
+            </article>
+
+            <article class="competition-card">
+              <span class="status-pill">报名中</span>
+              <div class="tag-row">
+                <span class="tag">省级</span>
+                <span class="tag">机械工程学院</span>
+              </div>
+              <h3>智能机器人创新设计赛</h3>
+              <p>适合由后台统一维护作品要求、报名规范和赛事安排，前端只保留清晰展示。</p>
+              <div class="competition-meta">
+                <span>对象：工科学院学生</span>
+                <span>时间：2026-03-18 至 2026-04-02</span>
+              </div>
+              <div class="competition-actions">
+                <a class="text-link" href="competition-detail.html">查看详情</a>
+                <a class="text-link" href="#">统一认证后报名</a>
+              </div>
+            </article>
+
+            <article class="competition-card">
+              <span class="status-pill">待审核</span>
+              <div class="tag-row">
+                <span class="tag">国家级</span>
+                <span class="tag">经济管理学院</span>
+              </div>
+              <h3>商业精英挑战赛</h3>
+              <p>更偏教师审核型流程，适合先由教师在后台审核通过后再开放给学生查看完整报名状态。</p>
+              <div class="competition-meta">
+                <span>对象：经管类学生</span>
+                <span>时间：2026-03-10 至 2026-03-28</span>
+              </div>
+              <div class="competition-actions">
+                <a class="text-link" href="competition-detail.html">查看详情</a>
+                <a class="text-link" href="#">统一认证后进入审核</a>
+              </div>
+            </article>
+
+            <article class="competition-card">
+              <span class="status-pill">已结束</span>
+              <div class="tag-row">
+                <span class="tag">校级</span>
+                <span class="tag">外国语学院</span>
+              </div>
+              <h3>大学生英语辩论赛</h3>
+              <p>适合做结果归档、公示和优秀团队展示，后台可以继续维护新闻稿和附件。</p>
+              <div class="competition-meta">
+                <span>对象：全校学生</span>
+                <span>时间：2026-02-28 至 2026-03-12</span>
+              </div>
+              <div class="competition-actions">
+                <a class="text-link" href="competition-detail.html">查看详情</a>
+                <a class="text-link" href="competition-detail.html">查看结果</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>竞赛列表页静态示例</p>
+        <p>建议后续由博达后台栏目树和内容列表统一驱动</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

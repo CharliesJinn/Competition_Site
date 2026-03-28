@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生中心 - 学科竞赛管理平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span>学生个人工作台</span>
+        <span>统一认证后展示我的报名、审核和结果</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CMP</span>
+        <span class="brand-text">
+          <strong>学科竞赛管理平台</strong>
+          <small>Competition Management Portal</small>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="competitions.html">竞赛列表</a>
+        <a class="nav-cta" href="#">统一认证登录</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-hero">
+        <div class="hero-copy dashboard-copy">
+          <p class="eyebrow">学生视图</p>
+          <h1>我的报名、审核进度和竞赛结果</h1>
+          <p>学生端只保留报名、查看、下载和结果追踪，不提供任何发布或管理操作。</p>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-card">
+            <ul class="summary-list">
+              <li><strong>3</strong><span>我的报名</span></li>
+              <li><strong>1</strong><span>待审核</span></li>
+              <li><strong>1</strong><span>已获奖</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">我的竞赛</p>
+            <h2>报名记录</h2>
+          </div>
+        </div>
+        <table class="data-table">
+          <tr>
+            <th>竞赛名称</th>
+            <th>报名时间</th>
+            <th>审核状态</th>
+            <th>当前进度</th>
+          </tr>
+          <tr>
+            <td>全国大学生数学建模竞赛</td>
+            <td>2026-03-25</td>
+            <td><span class="status-good">已通过</span></td>
+            <td>等待学院汇总</td>
+          </tr>
+          <tr>
+            <td>商业精英挑战赛</td>
+            <td>2026-03-20</td>
+            <td><span class="status-warn">待审核</span></td>
+            <td>等待指导教师确认</td>
+          </tr>
+          <tr>
+            <td>大学生英语辩论赛</td>
+            <td>2026-03-05</td>
+            <td><span class="status-good">已完成</span></td>
+            <td>结果已发布</td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="section two-column">
+        <div class="main-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">推荐竞赛</p>
+              <h2>近期可报名项目</h2>
+            </div>
+          </div>
+          <div class="card-grid compact-grid">
+            <article class="competition-card">
+              <span class="status-pill">报名中</span>
+              <h3>智能机器人创新设计赛</h3>
+              <p>适合工科学院学生，支持下载作品模板和查看材料说明。</p>
+            </article>
+            <article class="competition-card">
+              <span class="status-pill">报名中</span>
+              <h3>数据分析与可视化挑战赛</h3>
+              <p>适合计算机与统计类学生，适合在后台统一发布题目附件。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="side-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">消息提醒</p>
+              <h2>待处理事项</h2>
+            </div>
+          </div>
+          <ul class="news-list simple-list">
+            <li><a href="#">商业精英挑战赛：指导教师确认待完成</a></li>
+            <li><a href="#">数学建模竞赛：培训安排已发布</a></li>
+            <li><a href="#">英语辩论赛：结果公示可查看</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>学生中心静态示例</p>
+        <p>适用于统一认证后按学生身份展示个人竞赛记录</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

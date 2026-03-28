@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>竞赛详情 - 学科竞赛管理平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span>竞赛详情页静态示例</span>
+        <span>适合接入单篇内容模型和附件模型</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CMP</span>
+        <span class="brand-text">
+          <strong>学科竞赛管理平台</strong>
+          <small>Competition Management Portal</small>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="competitions.html">竞赛列表</a>
+        <a class="nav-cta" href="#">统一认证登录</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero detail-hero">
+        <p class="eyebrow">国家级竞赛</p>
+        <h1>全国大学生数学建模竞赛</h1>
+        <p>该页建议作为后台详情模板页，标题、摘要、报名时间、附件下载、通知公告和结果公示都由博达后台字段直接输出。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#">统一认证后报名</a>
+          <a class="button button-light" href="#">下载报名表</a>
+        </div>
+      </section>
+
+      <section class="section two-column detail-layout">
+        <div class="main-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">竞赛介绍</p>
+              <h2>项目说明</h2>
+            </div>
+          </div>
+          <p>全国大学生数学建模竞赛采用校内报名、统一审核、赛前培训和正式参赛的组织方式，适合在后台中维护多段正文、附件和通知列表。</p>
+
+          <h3>参赛要求</h3>
+          <ul class="detail-list">
+            <li>面向全校本科生开放，支持跨专业组队。</li>
+            <li>每支队伍 3 人，可配置指导教师。</li>
+            <li>报名需提交队员信息、指导教师信息和报名表。</li>
+          </ul>
+
+          <h3>赛程安排</h3>
+          <table class="data-table">
+            <tr>
+              <th>阶段</th>
+              <th>时间</th>
+              <th>说明</th>
+            </tr>
+            <tr>
+              <td>报名阶段</td>
+              <td>03-24 至 04-12</td>
+              <td>学生提交报名信息，教师审核队伍资格。</td>
+            </tr>
+            <tr>
+              <td>培训阶段</td>
+              <td>04-13 至 04-25</td>
+              <td>统一安排校内培训、答疑和材料说明。</td>
+            </tr>
+            <tr>
+              <td>正式参赛</td>
+              <td>待上级通知</td>
+              <td>学校统一上报队伍信息并组织参赛。</td>
+            </tr>
+          </table>
+
+          <h3>附件下载</h3>
+          <ul class="news-list simple-list">
+            <li><a href="#">报名表下载</a></li>
+            <li><a href="#">竞赛章程下载</a></li>
+            <li><a href="#">赛前培训安排下载</a></li>
+          </ul>
+        </div>
+
+        <aside class="side-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">基本信息</p>
+              <h2>报名摘要</h2>
+            </div>
+          </div>
+          <div class="info-table">
+            <div class="info-row"><span>竞赛级别</span><strong>国家级</strong></div>
+            <div class="info-row"><span>归属学院</span><strong>理学院</strong></div>
+            <div class="info-row"><span>报名对象</span><strong>全校本科生</strong></div>
+            <div class="info-row"><span>报名时间</span><strong>2026-03-24 至 2026-04-12</strong></div>
+            <div class="info-row"><span>当前状态</span><strong>报名中</strong></div>
+            <div class="info-row"><span>联系方式</span><strong>理学院竞赛办公室</strong></div>
+          </div>
+          <div class="tips-box">
+            <strong>后台接入建议</strong>
+            <p>此区域适合做成单篇字段集合，前端不做运算逻辑，后台直接输出值即可。</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>竞赛详情页静态示例</p>
+        <p>适用于博达单篇内容页、附件页和报名入口模板</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

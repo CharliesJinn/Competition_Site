@@ -1,0 +1,1293 @@
+初级部分
+
+ 
+
+1.       基础知识
+
+       在Web页面（或其它类型的文档）中显示动态数据的时候，你可以在HTML（或其它要输出的文本）中加入一些特定指令，组件模板语言会在输出页面给最终用户时，用适当的数据替代这些特定指令。数据由程序员编程来创建，向模板提供变化的信息，这些信息来自于数据库、文件，甚至于在程序中直接生成，模板设计者不关心数据从那儿来，只使用已经建立的数据。
+
+ 
+
+组件模板语言语法主要分为三种：
+
+1)：输出语法
+
+组件模板语言使用在HTML中加入了一些由${…}包围的特定代码来输出已经建立的数据。
+
+比如我们在程序中已经建立了
+
+user=”Big Joe”, latestProduct.url=”product.html”,lastestProduct.name=”产品”这三个数据。
+
+<html>
+
+<head>
+
+  <title>Welcome!</title>
+
+</head>
+
+<body>
+
+  <h1>Welcome ${user}!</h1>
+
+  <p>Our latest product:
+
+  <a href="${latestProduct.url}">${latestProduct.name}</a>!
+
+</body>
+
+</html> 
+
+其中红色部分就是你使用组件模板语言在html中加入的特定代码.
+
+显示为
+
+<html>
+
+<head>
+
+  <title>Welcome!</title>
+
+</head>
+
+<body>
+
+  <h1>Welcome Big Joe!</h1>
+
+  <p>Our latest product:
+
+  <a href=" product.html ">产品</a>!
+
+</body>
+
+</html>
+
+其中红色部分就是上面对应红色代码输出的已经建立的数据。
+
+组件模板语言输出数据的语法格式为${…},其中…为你要输出数据的名称.
+
+ 
+
+2): FTL标记
+
+       FTL标记（组件模板语言标记）类似于HTML标记，为了与HTML标记区分，用#开始。
+
+       FTL标记不用做输出，一般与输出语法${…}结合起来使用，输出显示用户想要显示的数据。
+
+       FTL语法以<#标记 … >开始，</#标记>结束，其中标记是你需要使用的具体标记。
+
+注意<,#,标记三个之间不能有空格，</#标记>也不能有空格。
+
+ 
+
+       我们最长使用的FTL主要有两种
+
+ 
+
+if指令（判断指令）
+
+1 .   <#if (条件)>
+
+        </#if>
+
+       其中条件为你的具体判断条件，条件为真就会执行命令内的内容，如果为假则不执行。
+
+       比如（条件为真）
+
+        <#if (1<2)>
+
+              1小于2
+
+        </#if>
+
+       就会显示：1小于2.
+
+       如果（条件为假）
+
+       <#if (1>2)>
+
+              1小于2
+
+        </#if>
+
+       则不会显示1小于2
+
+ 
+
+       一般我们会使用已经建立好的数据来进行判断。
+
+       如我们已经建立好了一个数据name=”joe”
+
+       <#if (name==’joe’)>
+
+              我是joe
+
+        </#if>
+
+       其中name就是我们已经建立的数据的名称。因为我们建立的数据值就是joe所以我们name==”joe”这个条件为真。这条命令就会输出：
+
+我是joe
+
+注意：<#if ${name}==’joe’>
+
+              我是joe
+
+        </#if>
+
+这样是错误的，在FTL标签<>之内是不需要使用其他标签的，直接使用名称就可以了。
+
+ 
+
+ 
+
+2.   <#if (条件)>
+
+<#else>
+
+        </#if>
+
+       和上面的语法一致，只是多了<#else>命令
+
+       如上面的例子
+
+      
+
+<#if  (name==’joe’)>
+
+              我是joe
+
+       <#else>
+
+              我不是joe
+
+        </#if>
+
+       如果是joe就会显示：我是joe.  如果不是joe就会显示：我不是joe。
+
+ 
+
+       注意：所有的<#else>必须写在<#if></#if>之间, FTL标记不能位于另一个FTL标记内部,FTL标记不能够交叉，而应该正确的嵌套.
+
+ 
+
+3.    <#if (条件1)>
+
+<#elseif  (条件2)>
+
+<#elseif  (条件3)>
+
+….
+
+        </#if>
+
+       多次判断，在条件1判断完之后筛选出剩余的数据再进行条件2的判断筛选….
+
+      
+
+list指令（循环指令）
+
+ 
+
+  语法：<#list datas as data>
+
+              </#list>
+
+    datas表示你已经建立好的多条数据集合，data表示循环出得到的每一条数据,红色部分（list,as）是FTL标记的命令不能改变，绿色部分(datas,data)根据实际情况自己定义。
+
+ 
+
+  例子：
+
+       <#list ["winter", "spring", "summer", "autumn"] as x>
+
+              ${x},
+
+       </#list>
+
+  显示：
+
+       Winter,sprong ,summer,autumn,
+
+ 
+
+["winter", "spring", "summer", "autumn"]就是需要循环的数据集合，x代表循环的每条数据，在循环中使用${x}就把x代表的每条数据也就是数据集合的每条数据逐个输出显示。
+
+ 
+
+<#list>一般都要和${…}指令联合起来使用，<#list>循环拿出每条数据，使用${…}指令来进行输出显示。复杂的你也可以在<#list>指令中加入<#if>指令来对数据进行判断输出，甚至你可能需要对数据进行多次循环。
+
+注意联合使用的时候, FTL标记不能位于另一个FTL标记内部,FTL标记不能够交叉，而应该正确的嵌套,如：
+
+<#list datas as data>
+
+<#if 条件>
+
+</#list>
+
+</#if>
+
+这样的嵌套是错误的
+
+<#list datas as data>
+
+<#if 条件>
+
+</#if>
+
+</#list>
+
+这样才是正确的。
+
+ 
+
+一般我们的数据集合应该是后台已经建立好的数据集，如：
+
+<#list list_news as news>
+
+       ${news. showTitle}<br>
+
+</#list>
+
+显示：
+
+       标题
+
+       标题
+
+       标题
+
+       ……
+
+ 
+
+list_news就是我们模板中需要显示的新闻数据集合名称，这个数据在到页面之前是已经建立好的，网页设计人员不用关心这个数据是怎么生成的，只需要拿着他的名字使用即可。
+
+ 
+
+news 代表我们每次循环出来的一条新闻数据。
+
+${news. showTitle}显示每条新闻的标题。
+
+ 
+
+ 
+
+If指令和list指令一起使用的例子
+
+<#list [1，2，3，4，5，6,7] as x>
+
+       <#if (x<3)>
+
+              Num is ${x}<3
+
+       <#elseif (x<5)>
+
+              Num is ${x}<5
+
+       <#else>
+
+              Num is ${x}>=5
+
+       <#if>
+
+</#list>
+
+显示结果
+
+       Num is 1<3
+
+       Num is 2<3
+
+       Num is 3<5
+
+       Num is 4<5
+
+       Num is 5>=5
+
+       Num is 6>=5
+
+       Num is 7>=5
+
+ 
+
+ 
+
+3).注释
+
+ 
+
+注释：包含在<#--和-->之间不会输出
+
+注释可以位于FTL标记内部
+
+<#if <#-- some comment... --> 条件>
+
+</#if>
+
+ 
+
+2.组件模板语言表达式
+
+  字符串
+
+1.使用单引号或双引号限定。
+
+2.如果包含特殊字符需要转义。
+
+下面是支持的转义序列
+
+转义序列
+
+含义
+
+\"
+
+双引号(u0022)
+
+\'
+
+单引号(u0027)
+
+\\
+
+反斜杠(u005C)
+
+\n
+
+换行(u000A)
+
+\r
+
+Return (u000D)
+
+\t
+
+Tab (u0009)
+
+\b
+
+Backspace (u0008)
+
+\f
+
+Form feed (u000C)
+
+\l
+
+< 
+
+\g
+
+> 
+
+\a
+
+&
+
+\{
+
+{
+
+\xCode
+
+4位16进制Unicode代码
+
+ 
+
+       如下面的例子：
+
+       ${"It's \"quoted\" and this is a backslash: \\"}
+
+       ${'It\'s "quoted" and this is a backslash: \\'}
+
+       红色部分为需要转义的字符
+
+       显示为：
+
+       It's "quoted" and this is a backslash: \
+
+       It's "quoted" and this is a backslash: \
+
+       红色部分为转义后的字符
+
+ 
+
+3.有一类特殊的字符串称为raw字符串，被认为是纯文本，其中的\和{等不具有特殊含义，该类字符串在引号前面加r。
+
+       ${r"${foo}"}
+
+${r"C:\foo\bar"}
+
+显示为：
+
+${foo}
+
+C:\foo\bar
+
+数字
+
+    1.直接输入，不需要引号
+
+       2.精度数字使用“.”分隔，不能使用分组符号
+
+       3.目前版本不支持科学计数法，所以“1E3”是错误的
+
+       4.不能省略小数点前面的0，所以“.5”是错误的
+
+       5.数字8、+8、08和8.00都是相同的
+
+布尔值
+
+    true和false，不使用引号
+
+ 
+
+3.字符串操作
+
+ 
+
+       1.可以使用${..}（或#{..}）在文本部分插入表达式的值，例如：user=”joe”
+
+ 
+
+       ${"Hello ${user}!"}
+
+       ${"${user}${user}${user}${user}"} 
+
+ 
+
+       2.可以使用+操作符获得同样的结果
+
+       ${"Hello " + user + "!"}
+
+       ${user + user + user + user}
+
+ 
+
+       显示：
+
+              Hello joe
+
+              joejoejoejoe
+
+ 
+
+       3.${..}只能用于文本部分，下面的代码是错误的：
+
+       <#if ${isBig}>Wow!</#if>
+
+       <#if "${isBig}">Wow!</#if>
+
+       应该写成：
+
+       <#if isBig>Wow!</#if>
+
+ 
+
+4.算术运算
+
+       1. ＋、－、×、／、％，下面是一个例子：
+
+       ${x * x - 100}
+
+       ${x / 2}
+
+       ${12 % 10}
+
+       输出结果是（假设x为5）：
+
+       -75
+
+       2.5
+
+       2
+
+ 
+
+       2．操作符两边必须是数字，因此下面的代码是错误的：
+
+       ${3 * "5"} <#-- WRONG! --> 
+
+ 
+
+       3.使用+操作符时，如果一边是数字，一边是字符串，就会自动将数字转换为字符串，例如：
+
+       ${3 + "5"} 
+
+       输出结果是：
+
+       35
+
+ 
+
+5.比较操作符
+
+       1.使用=（或==，完全相等）测试两个值是否相等，使用!= 测试两个值是否不相等
+
+       2.=和!=两边必须是相同类型的值，否则会产生错误，例如<#if 1 = "1">会引起错误
+
+       3.组件模板语言是精确比较，所以对"x"、"x  "和"X"是不相等的
+
+       4.对数字和日期可以使用<、<=、>和>=，但不能用于字符串
+
+       5.由于组件模板语言会将>解释成FTL标记的结束字符，所以对于>和>=可以使用括号来  避免这种情况，例如<#if (x > y)>
+
+       6.另一种替代的方法是，使用lt、lte、gt和gte来替代<、<=、>和>=
+
+ 
+
+6.逻辑操作符
+
+       &&（and）、||（or）、!（not），只能用于布尔值，否则会产生错误
+
+       例子：
+
+       <#if x < 12 && color = "green">
+
+            We have less than 12 things, and they are green.
+
+       </#if>
+
+       <#if !hot> <#-- here hot must be a boolean -->
+
+            It's not hot.
+
+       </#if>
+
+中级部分
+
+ 
+
+1.list指令
+
+1).<#break>指令
+
+跳出本层循环指令。
+
+<#list [1,2,3,4,5,6] as x>
+
+<#if x=4>
+
+  <#break>
+
+</#if>
+
+${x},
+
+</#list>
+
+显示为1,2,3
+
+当x=4的时候执行<#break>
+
+2).item_index:是list当前值的下标
+
+<#list [“a”,”b”,”c”,”d”] as x>
+
+  ${x_index}
+
+</#list>
+
+输出为： 0 1 2 3
+
+ 
+
+3).item_has_next:判断list是否还有值
+
+ 
+
+4).分段器: chunk
+
+例子:
+
+<#assign seq = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']>
+<#list seq?chunk(4) as row>
+
+<ul>
+
+<li><#list row as cell>${cell} </#list></li>
+
+</ul>
+
+</#list>
+
+ 
+
+每4个数据分成一段，开始循环
+
+ 
+
+<#list seq?chunk(4, '-') as row>
+
+<tr>
+
+<td><#list row as cell>${cell} </#list></td>
+
+</tr>
+
+</#list>
+
+每4个数据分成一段，开始循环不足的用‘-’补齐
+
+ 
+
+输出:
+
+<ul>
+
+<li>a</li>
+
+<li>b</li>
+
+<li>c</li>
+
+<li>d</li>
+
+</ul>
+
+<ul>
+
+<li>e</li>
+
+<li>f</li>
+
+<li>g</li>
+
+<li>h</li>
+
+</ul>
+
+<ul>
+
+<li>i</li>
+
+<li>j</li>
+
+</ul>
+
+ 
+
+<tr>
+
+<td>a</td>
+
+<td>b</td>
+
+<td>c</td>
+
+<td>d</td>
+
+</tr>
+
+<tr>
+
+<td>e</td>
+
+<td>f</td>
+
+<td>g</td>
+
+<td>h</td>
+
+</tr>
+
+<tr>
+
+<td>i</td>
+
+<td>j</td>
+
+<td>-</td>
+
+<td>-</td>
+
+</tr>
+
+ 
+
+2.<#switch>指令
+
+<#switch value>
+
+<#case refValue1>   
+
+…    <#break>
+
+<#case refValue2>   
+
+…    <#break>
+
+…
+
+<#case refValueN>   
+
+…    <#break>
+
+<#default>   
+
+…
+
+</#switch>
+
+ 
+
+例子
+
+<#switch 2>
+
+<#case 1>
+
+        This is 1<#break>
+
+<#case 2>
+
+        This is 2<#break>
+
+<#case 3>
+
+        This is 3<#break>
+
+<#default>
+
+        This is default
+
+</#switch>
+
+显示为：this is 2
+
+Value与refValueN对应,判断那个refValueN与value值相同就进入对应的case语句执行，如果没有一个对应则执行<#default>下的代码。
+
+ 
+
+3．序列，内建函数
+
+1.由逗号分隔的子变量列表，由方括号限定，list指令中我们使用的例子：
+
+<#list ["winter", "spring", "summer", "autumn"] as x>
+
+        ${x},
+
+</#list>
+
+["winter", "spring", "summer", "autumn"]就是一个序列。
+
+ 
+
+2.列表的项目是表达式，所以可以有下面的例子：
+
+[2 + 2,2,4, "whatnot"]
+
+<#list [2 + 2,2,4, "whatnot"] as x>
+
+        ${x},
+
+</#list>
+
+显示为：4,2,4,whatnot,
+
+ 
+
+3.可以使用数字范围定义数字序列，例如2..5等同于[2, 3, 4, 5]，但是更有效率，注意数字范围没有方括号
+
+<#list 2..5 as x>
+
+        ${x},
+
+</#list>
+
+显示为：2,3,4,5,
+
+ 
+
+4.可以定义反递增的数字范围.
+
+例如5..2等同于[5,4,3,2]
+
+ 
+
+5.散列（hash）
+
+由逗号分隔的键/值列表，由大括号限定，键和值之间用冒号分隔，下面是一个例子：
+
+{"name":"green mouse", "price":150}
+
+键和值都是表达式，但是键必须是字符串
+
+ 
+
+ 
+
+ 
+
+4.内建函数
+
+内建函数的用法类似访问散列的子变量，只是使用“?”替代“.”，下面列出常用的一些函数
+
+ 
+
+      字符串使用的：
+
+         html：对字符串进行HTML编码
+
+         cap_first：使字符串第一个字母大写
+
+         lower_case：将字符串转换成小写
+
+         upper_case：将字符串转换成大写
+
+         trim：去掉字符串前后的空白字符
+
+ 
+
+       序列使用的：
+
+         size：获得序列中元素的数目
+
+ 
+
+       数字使用的：
+
+         int：取得数字的整数部分（如-1.9?int的结果是-1）
+
+ 
+
+ 
+
+字符串例子（假设test保存字符串"Tom & Jerry"）：
+
+${test?html}
+
+${test?upper_case?html}
+
+输出结果是：
+
+Tom &amp; Jerry
+
+TOM &amp; JERRY 
+
+ 
+
+&amp是“&”的html表现形式。
+
+ 
+
+序列例子
+
+${[1,2,3,4]?size}
+
+输出结果是：
+
+4
+
+ 
+
+数字例子
+
+${(x/2)?int}
+
+${1.1?int}
+
+${1.999?int}
+
+${-1.1?int}
+
+${-1.999?int}
+
+输出结果是（假设x为5）：
+
+2
+
+1
+
+1
+
+-1
+
+-1
+
+ 
+
+ 
+
+5.Interpolation
+
+      Interpolation有两种类型：
+
+         通用Interpolation：${expr}
+
+         数字Interpolation：#{expr}或#{expr; format}
+
+注意：Interpolation只能用于文本部分
+
+ 
+
+1).通用Interpolation
+
+插入字符串值：直接输出表达式结果
+
+插入数字值：根据缺省格式（由#setting指令设置）将表达式结果转换成文本输出；
+
+<#setting name=value> 指令中name和value根据具体情况设置。
+
+ 
+
+可以使用内建函数string格式化单个Interpolation，下面是一个例子：
+
+<#setting number_format="currency"/>
+
+<#-- 设置默认的的数字格式是通用的格式，或者#.#等 -->
+
+<#assign answer=42/>
+
+<#-- 声明了一个名称是answer值为42的变量-->
+
+${answer}
+
+${answer?string}
+
+${answer?string.number}
+
+${answer?string.currency}
+
+${answer?string.percent}
+
+输出结果是：
+
+$42.00
+
+$42.00
+
+42
+
+$42.00
+
+4,200%
+
+ 
+
+插入日期值：根据缺省格式（由#setting指令设置）将表达式结果转换成文本输出；可以使用内建函数string格式化单个Interpolation。
+
+下面是一个使用格式模式的例子：
+
+${lastUpdated?string("yyyy-MM-dd HH:mm:ss ")}
+
+ 
+
+${lastUpdated?string("EEE, MMM d, ''yy")}
+
+ 
+
+${lastUpdated?string("EEEE, MMMM dd, yyyy, hh:mm:ss")} 
+
+输出的结果类似下面的格式：
+
+2003-04-08 21:24:44
+
+Tue, Apr 8, '03
+
+Tuesday, April 08, 2003, 09:24:44)
+
+ 
+
+y=年，M=月，d=日，H=小时，m=分钟，s=秒
+
+ 
+
+插入布尔值：根据缺省格式（由#setting指令设置）将表达式结果转换成文本输出；可以使用内建函数string格式化单个Interpolation，下面是一个例子：
+
+<#assign foo=true/>
+
+${foo?string("yes", "no")}
+
+输出结果是：
+
+yes
+
+ 
+
+ 
+
+2).数字Interpolation
+
+ #{expr; format}形式可以用来格式化数字。
+
+format可以是：
+
+         mX：小数部分最小X位
+
+         MX：小数部分最大X位
+
+ 
+
+ 
+
+例子：
+
+<#assign x=2.582/>
+
+<#-- 声明了一个变量x=2.582-->
+
+<#assign y=4/><#-- 声明了一个变量y=4-->
+
+#{x; M2}   <#-- 2.58 -->
+
+#{y; M2}   <#-- 4    -->
+
+#{x; m1}   <#-- 2.6 -->
+
+#{y; m1}   <#-- 4.0 -->
+
+#{x; m1M2} <#-- 2.58 -->
+
+#{y; m1M2} <#-- 4.0  -->
+高级部分
+
+ 
+
+用户定义指令
+
+ 
+
+1.       宏的使用
+
+宏是和某个变量关联的模板片断，以便在模板中通过用户定义指令使用该变量，下面是一个例子：
+
+1）宏的指令是macro
+
+<#macro greet>
+
+  <font>Hello Joe!</font>
+
+</#macro> 
+
+作为用户定义指令使用宏变量时，使用@替代FTL标记中的#
+
+<@greet></@greet>
+
+ 
+
+greet是我们定义的宏的名称，如上例使用这个宏的时候就用这个名字来进行调用。
+
+如果没有主体内容，也可以使用：<@greet/>
+
+ 
+
+2）带参数的宏指令
+
+在macro指令中可以在宏变量之后定义参数，如：
+
+<#macro greet person>
+
+  <font>Hello ${person}!</font>
+
+</#macro>
+
+可以这样使用这个宏变量：
+
+<@greet person="Fred"/> and <@greet person="Batman"/>
+
+输出结果是：
+
+  <font>Hello Fred!</font> and <font>Hello Batman!</font>
+
+ 
+
+greet是我们定义的宏名称，person是我们定义的参数，调用时通过person="Fred"为该参数付值。
+
+ 
+
+注意：
+
+宏的参数可以有多个并且不仅可以是字符串，还可以是其它类型，甚至是复杂的表达式。
+
+ 其中参数的次序是无关的。
+
+只能使用在macro指令中定义的参数，并且对所有参数赋值。
+
+可以在定义参数时指定缺省值。
+
+宏的参数是局部变量，只能在宏定义中有效。
+
+ 
+
+例子：
+
+<#macro greet person color>
+
+  <font color="${color}">Hello ${person}!</font>
+
+</#macro>
+
+ 
+
+ 
+
+ 
+
+<@greet person="Fred" color="black"/>
+
+<@greet color="black" person="Fred"/>
+
+因为参数的次序是无关的所以这两个调用等价。
+
+<@greet person="Fred" color="black" background="green"/>
+
+<@greet person="Fred"/>
+
+因为必须使用定义的参数和对所有参数付值所以这两个调用是错误的
+
+但是如果
+
+<#macro greet person color="black">
+
+  <font size="+2" color="${color}">Hello ${person}!</font>
+
+</#macro>
+
+给color设置的默认值black所以<@greet person="Fred"/>调用是正确的了。
+
+ 
+
+ 
+
+3).嵌套内容
+
+用户定义指令可以有嵌套内容，使用<#nested>指令执行指令开始和结束标记之间的模板片断
+
+例子：
+
+<#macro border>
+
+  <table border=4 cellspacing=0 cellpadding=4><tr><td>
+
+    <#nested>
+
+  </tr></td></table>
+
+</#macro> 
+
+这样使用该宏变量：
+
+<@border>The bordered text</@border>
+
+输出结果：
+
+  <table border=4 cellspacing=0 cellpadding=4><tr><td>
+
+    The bordered text
+
+  </tr></td></table>
+
+ 
+
+<#nested>指令可以被多次调用，例如：
+
+<#macro do_thrice>
+
+  <#nested>
+
+  <#nested>
+
+  <#nested>
+
+</#macro>
+
+<@do_thrice>
+
+  Anything.
+
+</@do_thrice> 
+
+输出结果：
+
+  Anything.
+
+  Anything.
+
+  Anything.
+
+ 
+
+ 
+
+嵌套内容也可以是有效的FTL
+
+<@border>
+
+  <ul>
+
+  <@do_thrice>
+
+    <li><@greet person="Joe"/>
+
+  </@do_thrice>
+
+  </ul>
+
+</@border>
+
+输出结果：
+
+ <table border=4 cellspacing=0 cellpadding=4>
+
+       <tr><td>
+
+    <ul>
+
+    <li><font>Hello Joe!</font>
+
+    <li><font>Hello Joe!</font>
+
+    <li><font>Hello Joe!</font>
+
+      </ul>
+
+  </tr></td>
+
+</table>
+
+ 
+
+4).在宏定义中使用循环变量
+
+ 
+
+    用户定义指令可以有循环变量，通常用于重复嵌套内容，基本用法是：作为nested指令的参数传递循环变量的实际值，而在调用用户定义指令时，在<@…>开始标记的参数后面指定循环变量的名字
+
+例子：
+
+<#macro repeat count>
+
+  <#list 1..count as x>
+
+    <#nested x, x/2, x==count>
+
+  </#list>
+
+</#macro>
+
+<@repeat count=4 ; c, halfc, last>
+
+  ${c}. ${halfc}<#if last> Last!</#if>
+
+</@repeat> 
+
+输出结果：
+
+  1. 0.5
+
+  2. 1
+
+  3. 1.5
+
+  4. 2 Last!
+
+ 
+
+指定的循环变量的数目和用户定义指令开始标记指定的不同不会有问题
+
+调用时少指定循环变量，则多指定的值不可见
+
+调用时多指定循环变量，多余的循环变量不会被创建
+
+

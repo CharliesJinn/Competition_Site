@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教师中心 - 学科竞赛管理平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span>教师工作台</span>
+        <span>适合接竞赛发布、竞赛审核、报名审核和结果归档</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CMP</span>
+        <span class="brand-text">
+          <strong>学科竞赛管理平台</strong>
+          <small>Competition Management Portal</small>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">首页</a>
+        <a href="competitions.html">竞赛列表</a>
+        <a class="nav-cta" href="#">统一认证登录</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="dashboard-hero">
+        <div class="hero-copy dashboard-copy">
+          <p class="eyebrow">教师视图</p>
+          <h1>竞赛发布、审核、统计集中在一个工作台</h1>
+          <p>教师工作台强调任务处理效率，适合博达后台前台化展示，前端只负责列表、表格和操作入口呈现。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#">发布竞赛</a>
+            <a class="button button-secondary" href="#">审核队列</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-card">
+            <ul class="summary-list">
+              <li><strong>6</strong><span>待审核</span></li>
+              <li><strong>12</strong><span>已发布</span></li>
+              <li><strong>428</strong><span>学生报名总数</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">审核队列</p>
+            <h2>待处理事项</h2>
+          </div>
+        </div>
+        <table class="data-table">
+          <tr>
+            <th>竞赛名称</th>
+            <th>归属学院</th>
+            <th>当前事项</th>
+            <th>截止时间</th>
+          </tr>
+          <tr>
+            <td>商业精英挑战赛</td>
+            <td>经济管理学院</td>
+            <td>审核策划书与团队信息</td>
+            <td>2026-03-28</td>
+          </tr>
+          <tr>
+            <td>全国大学生数学建模竞赛</td>
+            <td>理学院</td>
+            <td>确认队伍资格与材料完整性</td>
+            <td>2026-04-12</td>
+          </tr>
+          <tr>
+            <td>数据分析与可视化挑战赛</td>
+            <td>信息工程学院</td>
+            <td>审核学生附件与导出名单</td>
+            <td>2026-04-20</td>
+          </tr>
+        </table>
+      </section>
+
+      <section class="section two-column">
+        <div class="main-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">已发布竞赛</p>
+              <h2>当前管理项目</h2>
+            </div>
+          </div>
+          <ul class="news-list simple-list">
+            <li><a href="#">智能机器人创新设计赛：已发布，报名进行中</a></li>
+            <li><a href="#">英语辩论赛：已结束，结果公示已归档</a></li>
+            <li><a href="#">数学建模竞赛：报名通知已发布，培训待安排</a></li>
+          </ul>
+        </div>
+
+        <div class="side-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">后台提示</p>
+              <h2>接入说明</h2>
+            </div>
+          </div>
+          <div class="tips-box">
+            <strong>建议做法</strong>
+            <p>发布、审核、导出、归档等操作仍由后端控制，前端只保留数据列表和入口按钮，避免复杂前端逻辑。</p>
+          </div>
+          <div class="tips-box">
+            <strong>适配博达</strong>
+            <p>适合用文章模型、表单模型、附件模型和审核结果字段组合实现。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>教师中心静态示例</p>
+        <p>适用于统一认证后按教师身份展示发布与审核工作台</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学科竞赛管理平台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <span>学科竞赛统一门户</span>
+        <span>统一认证登录后按身份进入对应工作台</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CMP</span>
+        <span class="brand-text">
+          <strong>学科竞赛管理平台</strong>
+          <small>Competition Management Portal</small>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="competitions.html">竞赛列表</a>
+        <a class="nav-cta" href="#">统一认证登录</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-home banner-carousel" id="home-banner">
+        <div class="carousel-slides">
+          <div class="carousel-slide is-active">
+            <div class="carousel-visual" style="background-image: url('轮播图/半山距无.jpg');">
+              <div class="carousel-overlay">
+                <div class="hero-actions">
+                  <a class="button button-primary" href="competitions.html">查看竞赛列表</a>
+                  <a class="button button-secondary" href="#">统一认证登录</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-visual" style="background-image: url('轮播图/想呼吸.jpg');">
+              <div class="carousel-overlay">
+                <div class="hero-actions">
+                  <a class="button button-primary" href="competition-detail.html">查看通知示例</a>
+                  <a class="button button-light" href="competitions.html">进入竞赛列表</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="carousel-visual" style="background-image: url('轮播图/深林健步.jpg');">
+              <div class="carousel-overlay">
+                <div class="hero-actions">
+                  <a class="button button-primary" href="#">统一认证登录</a>
+                  <a class="button button-light" href="competitions.html">查看公开信息</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <a class="carousel-arrow carousel-prev" href="javascript:void(0);" data-carousel-action="prev">‹</a>
+          <span class="carousel-dots">
+            <a class="carousel-dot is-active" href="javascript:void(0);" data-carousel-index="0">1</a>
+            <a class="carousel-dot" href="javascript:void(0);" data-carousel-index="1">2</a>
+            <a class="carousel-dot" href="javascript:void(0);" data-carousel-index="2">3</a>
+          </span>
+          <a class="carousel-arrow carousel-next" href="javascript:void(0);" data-carousel-action="next">›</a>
+        </div>
+      </section>
+
+      <section class="section two-column">
+        <div class="main-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">最新通知</p>
+              <h2>公告与新闻</h2>
+            </div>
+            <a class="text-link" href="competition-detail.html">更多</a>
+          </div>
+          <ul class="news-list">
+            <li>
+              <span class="news-date">03-25</span>
+              <a href="competition-detail.html">2026 年全国大学生数学建模竞赛校内选拔报名通知</a>
+            </li>
+            <li>
+              <span class="news-date">03-22</span>
+              <a href="competition-detail.html">智能机器人创新设计赛作品提交规范更新</a>
+            </li>
+            <li>
+              <span class="news-date">03-19</span>
+              <a href="competition-detail.html">商业精英挑战赛初审安排及材料补交通知</a>
+            </li>
+            <li>
+              <span class="news-date">03-15</span>
+              <a href="competition-detail.html">数据分析与可视化挑战赛校内培训安排</a>
+            </li>
+            <li>
+              <span class="news-date">03-12</span>
+              <a href="competition-detail.html">英语辩论赛获奖结果公示</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-column panel">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">赛季安排</p>
+              <h2>近期时间轴</h2>
+            </div>
+          </div>
+          <div class="timeline-board">
+            <div class="timeline-item">
+              <span class="timeline-date">03.28</span>
+              <div>
+                <strong>商业精英挑战赛</strong>
+                <p>教师初审截止，完成团队材料复核。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">04.02</span>
+              <div>
+                <strong>机器人创新设计赛</strong>
+                <p>校内报名结束，进入作品集中整理阶段。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">04.12</span>
+              <div>
+                <strong>数学建模竞赛</strong>
+                <p>队伍资格确认完成，进入统一培训安排。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>学科竞赛管理平台前端静态原型</p>
+        <p>适用于博达网站群后台接入与统一认证登录跳转</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
